@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="400">
+<defs><style>.cls-1{fill:none;stroke:#231f20;stroke-width:4px}.cls-2{fill:#e94e1b}</style></defs>
+<polyline class="cls-1" points="0 0 100 100 200 0"/>
+<g id="Background" data-name="Background"><rect class="cls-2" width="800" height="600"/></g>
+<g id="Lines"><line class="cls-1" x1="10" y1="10" x2="790" y2="590"/><polygon class="cls-1" points="50,50 150,50 100,120"/></g>
+</svg>

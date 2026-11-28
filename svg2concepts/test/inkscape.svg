@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  width="210mm" height="297mm" viewBox="0 0 210 297">
+ <g inkscape:groupmode="layer" inkscape:label="Sketch" id="layer1" style="opacity:0.5">
+  <path d="M10 10 C 40 0, 60 40, 90 10" stroke="#ff0000" stroke-width="0.5" fill="none"/>
+  <rect x="20" y="50" width="40" height="20" rx="4" style="stroke:blue;fill:none;stroke-width:1"/>
+  <g inkscape:groupmode="layer" inkscape:label="Details">
+   <circle cx="100" cy="100" r="10" stroke="rgb(0,128,0)" fill="none"/>
+  </g>
+ </g>
+ <g inkscape:groupmode="layer" inkscape:label="Ink" style="display:none">
+  <path d="m 10,200 a 20 10 30 1 1 40,0 z" stroke="#000" fill="#ff0" transform="rotate(10 30 200)"/>
+  <text x="5" y="5">hello</text>
+ </g>
+</svg>
