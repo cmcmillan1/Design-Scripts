@@ -59,7 +59,7 @@ func conceptScale(cv Canvas) float64 {
 
 type wPoint struct{ x, y float32 }
 
-// WriteConcept writes doc as an iPad .concept file.
+// WriteConcept writes doc as an iPad Concepts document (saved as .concepts).
 func WriteConcept(doc *Document, out string, opt ConceptOptions) (map[string]int, error) {
 	warns := map[string]int{}
 	k := conceptScale(doc.Canvas)

@@ -9,12 +9,12 @@ import (
 	"strings"
 )
 
-// cmdIPad converts one or more SVGs (or folders of SVGs) to iPad .concept files.
+// cmdIPad converts one or more SVGs (or folders of SVGs) to iPad Concepts files (.concepts).
 func cmdIPad(args []string) {
 	pos, fl := splitArgs(args)
 	fs := flag.NewFlagSet("ipad", flag.ExitOnError)
-	out := fs.String("o", "", "output .concept (single input only; default: <input>.concept)")
-	outDir := fs.String("outdir", "", "directory for the .concept files (default: next to each SVG)")
+	out := fs.String("o", "", "output file (single input only; default: <input>.concepts)")
+	outDir := fs.String("outdir", "", "directory for the .concepts files (default: next to each SVG)")
 	tmpl := fs.String("template", "", "blank .concept exported from your iPad; its canvas settings are reused")
 	artboard := fs.Bool("artboard", false, "add an \"Artboard\" layer outlining the SVG page size")
 	keepHidden := fs.Bool("keep-hidden-layers", false, "write hidden SVG layers too (they will be visible)")
@@ -48,7 +48,7 @@ func cmdIPad(args []string) {
 	for _, in := range inputs {
 		dst := *out
 		if dst == "" {
-			base := strings.TrimSuffix(filepath.Base(in), filepath.Ext(in)) + ".concept"
+			base := strings.TrimSuffix(filepath.Base(in), filepath.Ext(in)) + ".concepts"
 			dir := filepath.Dir(in)
 			if *outDir != "" {
 				dir = *outDir

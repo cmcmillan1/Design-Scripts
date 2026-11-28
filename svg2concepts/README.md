@@ -27,12 +27,12 @@ Produces a JSON document with everything a Concepts file needs:
 ## ipad
 
 ```
-svg2concepts ipad drawing.svg [more.svg | folder]... [-o drawing.concept | -outdir out/]
+svg2concepts ipad drawing.svg [more.svg | folder]... [-o drawing.concepts | -outdir out/]
                   [-template blank.concept] [-artboard] [-keep-hidden-layers] [-no-thumb]
                   [-tol 0.25] [-fill-width 1] [-skip-fill-only] [-include-hidden]
 ```
 
-Writes `.concept` files that the Concepts app on iPad (and iPhone) opens: AirDrop them, or save them to Files and open them in Concepts. A folder argument converts every `.svg` directly inside it.
+Writes `.concepts` files that the Concepts app on iPad (and iPhone) opens: AirDrop them, or save them to Files and open them in Concepts. A folder argument converts every `.svg` directly inside it.
 
 - **Layers**: each SVG layer becomes a named Concepts layer, in the same bottom→top order.
   - Concepts files have no per-layer opacity or hidden flag, so layer opacity is baked into each stroke's opacity.

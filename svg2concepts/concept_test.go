@@ -71,7 +71,7 @@ func TestWriteConceptRoundTrip(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	out := filepath.Join(t.TempDir(), "t.concept")
+	out := filepath.Join(t.TempDir(), "t.concepts")
 	warns, err := WriteConcept(doc, out, ConceptOptions{Thumbnail: true})
 	if err != nil {
 		t.Fatal(err)

@@ -3,7 +3,7 @@
 // files so the native writer can be matched against them.
 //
 //	svg2concepts convert drawing.svg [-o drawing.json] [-tol 0.25px] [-fill-width 1]
-//	svg2concepts ipad drawing.svg [more.svg | dir]... [-o out.concept | -outdir dir] [-template blank.concept]
+//	svg2concepts ipad drawing.svg [more.svg | dir]... [-o out.concepts | -outdir dir] [-template blank.concept]
 //	svg2concepts inspect sample.concepts [-o dump/]
 package main
 
@@ -39,7 +39,7 @@ func main() {
 func usage() {
 	fmt.Fprintln(os.Stderr, `usage:
   svg2concepts convert <in.svg> [-o out.json] [-tol 0.25] [-fill-width 1] [-skip-fill-only] [-include-hidden]
-  svg2concepts ipad <in.svg|dir>... [-o out.concept | -outdir dir] [-template blank.concept]
+  svg2concepts ipad <in.svg|dir>... [-o out.concepts | -outdir dir] [-template blank.concept]
                     [-artboard] [-keep-hidden-layers] [-no-thumb] [-tol 0.25] [-fill-width 1] [-skip-fill-only] [-include-hidden]
   svg2concepts inspect <file.concept|file.concepts> [-o dumpdir]`)
 	os.Exit(2)
