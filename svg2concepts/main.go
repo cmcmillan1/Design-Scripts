@@ -3,6 +3,7 @@
 // files so the native writer can be matched against them.
 //
 //	svg2concepts convert drawing.svg [-o drawing.json] [-tol 0.25px] [-fill-width 1]
+//	svg2concepts ipad drawing.svg [more.svg | dir]... [-o out.concept | -outdir dir] [-template blank.concept]
 //	svg2concepts inspect sample.concepts [-o dump/]
 package main
 
@@ -26,6 +27,8 @@ func main() {
 	switch os.Args[1] {
 	case "convert":
 		cmdConvert(os.Args[2:])
+	case "ipad":
+		cmdIPad(os.Args[2:])
 	case "inspect":
 		cmdInspect(os.Args[2:])
 	default:
@@ -36,13 +39,16 @@ func main() {
 func usage() {
 	fmt.Fprintln(os.Stderr, `usage:
   svg2concepts convert <in.svg> [-o out.json] [-tol 0.25] [-fill-width 1] [-skip-fill-only] [-include-hidden]
+  svg2concepts ipad <in.svg|dir>... [-o out.concept | -outdir dir] [-template blank.concept]
+                    [-artboard] [-keep-hidden-layers] [-no-thumb] [-tol 0.25] [-fill-width 1] [-skip-fill-only] [-include-hidden]
   svg2concepts inspect <file.concept|file.concepts> [-o dumpdir]`)
 	os.Exit(2)
 }
 
 // flags may come before or after the positional argument
 func splitArgs(args []string) (pos []string, flags []string) {
-	boolFlags := map[string]bool{"-skip-fill-only": true, "-include-hidden": true}
+	boolFlags := map[string]bool{"-skip-fill-only": true, "-include-hidden": true,
+		"-artboard": true, "-keep-hidden-layers": true, "-no-thumb": true}
 	for i := 0; i < len(args); i++ {
 		a := args[i]
 		if strings.HasPrefix(a, "-") {
